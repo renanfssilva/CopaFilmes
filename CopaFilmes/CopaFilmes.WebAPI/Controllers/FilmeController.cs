@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using AutoMapper;
+using MapsterMapper;
 using Contracts;
 using Entities.DTOs;
 using Entities.Models;

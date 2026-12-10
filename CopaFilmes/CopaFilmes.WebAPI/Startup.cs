@@ -1,4 +1,5 @@
-using AutoMapper;
+using Mapster;
+using MapsterMapper;
 using CopaFilmes.WebAPI.Extensions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -23,7 +24,10 @@ namespace CopaFilmes.WebAPI
         {
             services.ConfigureCors();
             services.ConfigureIISIntegration();
-            services.AddAutoMapper(typeof(Startup));
+            var mapsterConfig = new TypeAdapterConfig();
+            mapsterConfig.Scan(typeof(Startup).Assembly);
+            services.AddSingleton(mapsterConfig);
+            services.AddScoped<IMapper>(sp => new Mapper(sp.GetRequiredService<TypeAdapterConfig>()));
             services.ConfigureFilmeRepository();
             services.AddControllers();
         }

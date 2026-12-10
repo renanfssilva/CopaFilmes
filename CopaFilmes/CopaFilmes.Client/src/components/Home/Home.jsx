@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import './Home.css'
-import { Button, Col, Row, Jumbotron } from 'react-bootstrap';
-import { LinkContainer } from 'react-router-bootstrap';
+import { Button, Col, Row } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import Aux from '../../hoc/Auxiliary/Auxiliary';
 import Filme from '../../components/FilmeComponents/Filme/Filme';
 
@@ -32,12 +32,12 @@ class Home extends Component {
 
         return (
             <Aux>
-                <Jumbotron>
+                <div className={'p-5 mb-4 bg-light rounded-3'}>
                     <h5 className={'text-center'}>CAMPEONATO DE FILMES</h5>
                     <h1 className={'text-center'}><strong>Fase de Seleção</strong></h1>
                     <hr />
                     <p className={'text-center'}>Selecione 8 filmes que você deseja que entrem na competição e depois pressione o botão Gerar Meu Campeonato para prosseguir.</p>
-                </Jumbotron>
+                </div>
                 <Row>
                     <Col sm={8}>
                         <strong>
@@ -48,11 +48,9 @@ class Home extends Component {
                         </strong>
                     </Col>
                     <Col sm={4} className={'col-botao-gera'}>
-                        <LinkContainer to='/resultado' className={'ml-auto'}>
-                            <Button type='submit' disabled={!this.state.isFormValid} style={{ width: '100%' }}>
-                                GERAR MEU CAMPEONATO
-                            </Button>
-                        </LinkContainer>
+                        <Button as={Link} to='/resultado' className={'ms-auto'} disabled={!this.state.isFormValid} style={{ width: '100%' }}>
+                            GERAR MEU CAMPEONATO
+                        </Button>
                     </Col>
                 </Row>
                 <br />
