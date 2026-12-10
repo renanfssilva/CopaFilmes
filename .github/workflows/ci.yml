@@ -47,3 +47,18 @@ jobs:
             fi
           done < .github/ci-targets.txt
           exit $status
+
+  client:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: CopaFilmes/CopaFilmes.Client
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm audit --audit-level=low
+      - run: npm run build
+      - run: npm test

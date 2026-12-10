@@ -13,7 +13,6 @@ const filme = (props) => {
                             <div key={`custom-${props.filme.id}`} className="mb-3">
                                 <strong>
                                     <Form.Check
-                                        custom
                                         type={type}
                                         id={`custom-${props.filme.id}`}
                                         label={props.filme.titulo}
