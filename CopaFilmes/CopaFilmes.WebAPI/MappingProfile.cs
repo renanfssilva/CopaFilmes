@@ -1,14 +1,14 @@
-﻿using AutoMapper;
+using Mapster;
 using Entities.DTOs;
 using Entities.Models;
 
 namespace CopaFilmes.WebAPI
 {
-    public class MappingProfile : Profile
+    public class MappingProfile : IRegister
     {
-        public MappingProfile()
+        public void Register(TypeAdapterConfig config)
         {
-            CreateMap<Filme, FilmeDto>();
+            config.NewConfig<Filme, FilmeDto>();
         }
     }
 }
